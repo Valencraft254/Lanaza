@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro</title>
 
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      background: #4285f4;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3367d6;
+    }
+
+    #mensaje {
+      display: none;
+      margin-top: 25px;
+      color: red;
+      font-size: 26px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Crear cuenta</h1>
+
+    <form id="registro">
+      <input
+        type="email"
+        id="gmail"
+        placeholder="Gmail"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Contraseña"
+        required
+      >
+
+      <button type="submit">Registrar</button>
+    </form>
+
+    <div id="mensaje">
+      Fuiste hackeado
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registro").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // No se guarda ni se envía ningún dato.
+      document.getElementById("registro").style.display = "none";
+      document.getElementById("mensaje").style.display = "block";
+    });
+  </script>
+
+</body>
+  </html>
